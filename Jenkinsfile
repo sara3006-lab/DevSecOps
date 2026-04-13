@@ -36,6 +36,22 @@ pipeline {
             }
         }
 
+        stage('⏳ Quality Gate') {
+    steps {
+        script {
+            def qg = sh(
+                script: '''curl -s "http://localhost:9000/api/qualitygates/project_status?projectKey=devsecops" \
+                -u admin:admin | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['projectStatus']['status'])"''',
+                returnStdout: true
+            ).trim()
+            echo "Quality Gate Status: ${qg}"
+            if (qg != 'OK') {
+                error "Quality Gate failed: ${qg}"
+            }
+        }
+    }
+}
+
         stage('🛡️ Trivy Scan') {
             steps {
                 sh 'trivy fs --severity HIGH,CRITICAL --format table . > trivy-report.txt'
