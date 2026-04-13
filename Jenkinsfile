@@ -29,11 +29,14 @@ pipeline {
         }
 
         stage('🔍 SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube') {
-                    sh 'mvn sonar:sonar -Dsonar.projectKey=devsecops'
-                }
-            }
+           steps {
+               withSonarQubeEnv('SonarQube') {
+                   sh '''mvn sonar:sonar \
+                       -Dsonar.projectKey=devsecops \
+                       -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml'''
+               }
+           }
+
         }
 
         stage('⏳ Quality Gate') {

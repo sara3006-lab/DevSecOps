@@ -105,16 +105,18 @@
                         <id>prepare-agent</id>
                         <goals>
                             <goal>prepare-agent</goal>
-                        </goals>
+                       </goals>
                     </execution>
                     <execution>
                         <id>report</id>
+                        <phase>test</phase>
                         <goals>
                             <goal>report</goal>
                         </goals>
+                    
                     </execution>
-                </executions>
-            </plugin>
+                  </executions>
+                </plugin>
 
         </plugins>
     </build>
