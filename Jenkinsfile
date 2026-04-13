@@ -41,7 +41,7 @@ pipeline {
         script {
             def qg = sh(
                 script: '''curl -s "http://localhost:9000/api/qualitygates/project_status?projectKey=devsecops" \
-                -u admin:admin | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['projectStatus']['status'])"''',
+                -u admin:admin1 | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['projectStatus']['status'])"''',
                 returnStdout: true
             ).trim()
             echo "Quality Gate Status: ${qg}"
